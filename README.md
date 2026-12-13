@@ -2,31 +2,48 @@
 
 Responsywna, jednostronicowa strona sprzedażowa polskiego e-booka PDF.
 
-## Uruchomienie lokalne
-Otwórz `index.html` w przeglądarce. Projekt nie wymaga instalacji zależności ani procesu budowania.
+## Struktura projektu
 
-## Publikacja w Netlify
-1. Zaimportuj repozytorium `Kubx123-design/yourdognadpets` do Netlify.
-2. Wybierz gałąź `main`.
-3. Polecenie build pozostaw puste.
-4. Katalog publikacji ustaw na `.`.
-5. Konfiguracja znajduje się w `netlify.toml`.
+- `index.html` — kompletna strona: polskie treści, responsywne style CSS, JavaScript, animacje i grafika osadzona w HTML jako data URI.
+- `netlify.toml` — konfiguracja publikacji statycznej strony.
 
-## Konfiguracja przed uruchomieniem sprzedaży
-W `index.html` znajdź stałą:
-`const CHECKOUT_URL = "";`
-Wklej tam rzeczywisty link do strony płatności platformy, która po opłaceniu zamówienia dostarczy PDF. Przycisk pozostaje demonstracyjny, dopóki link nie zostanie ustawiony.
+Projekt nie wymaga Node.js, npm ani procesu kompilacji. Pełny, płatny PDF nie znajduje się w publicznym repozytorium.
 
-Uzupełnij:
-- cenę w sekcji oferty;
-- dane sprzedawcy i adres kontaktowy;
-- regulamin, politykę prywatności i informacje konsumenckie;
-- rzeczywisty sposób dostawy pliku i warunki sprzedaży treści cyfrowych.
+## Podgląd lokalny
 
-Nie umieszczaj pełnego płatnego PDF w publicznym repozytorium. Przechowuj go w panelu platformy sprzedażowej z kontrolowanym dostępem po opłaceniu zamówienia.
+Otwórz `index.html` bezpośrednio w przeglądarce albo uruchom prosty serwer:
 
-## Uwagi
-- Nie dodano fikcyjnych opinii ani ocen.
-- Cena i link płatności są celowo nieuzupełnione.
-- To statyczna wersja demonstracyjna; nie przetwarza płatności ani nie wysyła e-booka.
-- E-book ma charakter edukacyjny i nie zastępuje konsultacji weterynaryjnej.
+```bash
+python -m http.server 8000
+```
+
+Otwórz następnie http://localhost:8000.
+
+## Połączenie GitHub z Netlify
+
+1. Zaloguj się do Netlify.
+2. Wybierz **Add new site** → **Import an existing project**.
+3. Wybierz **GitHub** i zatwierdź dostęp Netlify do repozytorium, jeśli pojawi się prośba o autoryzację.
+4. Wybierz repozytorium **Kubx123-design/yourdognadpets**.
+5. Ustaw gałąź produkcyjną na `main`.
+6. Ustaw katalog publikacji na `.` (katalog główny repozytorium).
+7. Polecenie build pozostaw puste — projekt jest gotowym statycznym HTML.
+8. Kliknij **Deploy site**.
+
+Ustawienia publikacji są zapisane również w `netlify.toml`. Po połączeniu repozytorium Netlify będzie automatycznie budował i publikował stronę po każdym nowym commicie wypchniętym na `main`. Zmiany zapisane w Codexie zostaną opublikowane po ich commitowaniu i wypchnięciu do tego repozytorium.
+
+## Podłączenie płatności
+
+W pliku `index.html` znajdź:
+
+```js
+const CHECKOUT_URL = "";
+```
+
+Wklej pomiędzy cudzysłowy prawdziwy adres koszyka/checkoutu z Naffy, Easycart lub innej platformy sprzedażowej. Aktualna strona jest wersją demonstracyjną: nie pobiera płatności i nie wysyła PDF.
+
+Pełny e-book powinien być przechowywany na platformie sprzedażowej i dostarczany kupującemu po opłaceniu zamówienia. Nie dodawaj go do publicznego repozytorium ani katalogu publikowanego przez Netlify.
+
+## Przed rozpoczęciem sprzedaży
+
+Uzupełnij cenę, dane sprzedawcy, kontakt, regulamin, politykę prywatności, informacje konsumenckie oraz faktyczny sposób dostarczenia pliku. Zweryfikuj konfigurację płatności i dostawy testowym zamówieniem w panelu platformy.
