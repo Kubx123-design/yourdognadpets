@@ -1,2 +1,3 @@
+# Static single-page site — no build step required.
 [build]
   publish = "."
